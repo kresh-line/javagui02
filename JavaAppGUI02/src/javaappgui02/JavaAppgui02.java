@@ -19,10 +19,8 @@ public class JavaAppgui02 {
         mf.setVisible(true);
         mf.setResizable(false);
 
-        PicturFrame pf = new PicturFrame("Η Εφαρμογή μου");
-        pf.setVisible(true);
-        pf.setResizable(false);
+       
 
-        System.out.println(System.getProperty("user.dir"));
+       
     }
 }
