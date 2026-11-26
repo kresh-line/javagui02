@@ -26,5 +26,11 @@ replay_pid*
 
 # NetBeans
 **/nbproject/private/
-/JavaAppGUI02/build/
-/JavaAppGUI02/dist/
+**/build/
+**/dist/
+
+# Manifest files
+*.mf
+
+# Windows thumbnails
+Thumbs.db
