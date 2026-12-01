@@ -1,9 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package javaappgui03;
 
+import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JFrame;
@@ -19,8 +16,10 @@ import javax.swing.JOptionPane;
 public class MainWindow extends JFrame implements ActionListener {
     JMenuBar mainMB;
     JMenu jmFile, jmTools, jmHelp;
-    JMenuItem miFileSel1, miFileSel2, miFileSel3, miFileSel4;
-    JMenuItem miHelpM, miHelpinfo;
+    JMenuItem miFileTmimata, miFileErgazomenoi, miFileExit;
+    tmimataForPanel JPtm;
+    ergazomeniForPanel JPerg;
+
     MainWindow() {
         super();
         createGUI();
@@ -40,37 +39,60 @@ public class MainWindow extends JFrame implements ActionListener {
         jmTools = new JMenu("Εργαλεία");
         jmHelp = new JMenu("Βοήθεια");
 
-        miFileSel1 = new JMenuItem("Επιλογή 1");
-        miFileSel2 = new JMenuItem("Επιλογή 2");
-        miFileSel3 = new JMenuItem("Επιλογή 3");
-        miFileSel4 = new JMenuItem("Έξοδος");
+        miFileTmimata = new JMenuItem("Τμήματα");
+        miFileErgazomenoi = new JMenuItem("Εργαζόμενοι");
+        miFileExit = new JMenuItem("Έξοδος");
 
-        jmFile.add(miFileSel1);
-        jmFile.add(miFileSel2);
-        jmFile.add(miFileSel3);
-        jmFile.add(miFileSel4);
+        jmFile.add(miFileTmimata);
+        jmFile.add(miFileErgazomenoi);
+        jmFile.addSeparator();
+        jmFile.add(miFileExit);
 
         mainMB.add(jmFile);
         mainMB.add(jmTools);
         mainMB.add(jmHelp);
+        setJMenuBar(mainMB);
 
-        this.setJMenuBar(mainMB);
-        miFileSel4.addActionListener(this);
+        JPtm = new tmimataForPanel();
+        JPerg = new ergazomeniForPanel();
+        add(JPtm, BorderLayout.CENTER);
+        JPtm.setVisible(false);
+        JPerg.setVisible(false);
 
-        miHelpM = new JMenuItem("ΜΕΝΘ ΗΕΡΤ");
-        miHelpinfo = new JMenuItem("informayions");
-        jmHelp.add(miH)
-
+        miFileTmimata.addActionListener(this);
+        miFileErgazomenoi.addActionListener(this);
+        miFileExit.addActionListener(this);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == miFileSel4) {
-            int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to close this window?");
+        if (e.getSource() instanceof JMenuItem) {
+            JMenuItem m = (JMenuItem) e.getSource();
 
-            if (answer == JOptionPane.YES_OPTION) {
-                dispose();
-                System.exit(0);
+            if (m == miFileExit) {
+                int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to close this window?");
+                if (answer == JOptionPane.YES_OPTION) {
+                    dispose();
+                    System.exit(0);
+                }
+            }
+            else
+            if (m == miFileTmimata) {
+                System.out.println("Tmimata");
+                JPtm.setVisible(true);
+                JPerg.setVisible(false);
+                add(JPtm, BorderLayout.CENTER);
+                revalidate();
+                repaint();
+            }
+            else
+            if (m == miFileErgazomenoi) {
+                System.out.println("Ergazomenoi");
+                JPtm.setVisible(false);
+                JPerg.setVisible(true);
+                add(JPerg, BorderLayout.CENTER);
+                revalidate();
+                repaint();
             }
         }
     }
