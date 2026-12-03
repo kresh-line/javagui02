@@ -3,6 +3,10 @@ package javaappgui03;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Image;
+import java.awt.Insets;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
@@ -24,6 +28,10 @@ public class AppSettimgs {
     public static Color TFFG = Color.DARK_GRAY;
     public static Color TFBG = Color.WHITE;
     public static Font TFFont = new Font("Times New Roman", Font.PLAIN, 14);
+    
+    public static Color BFG = Color.BLUE;
+    public static Color BBG = Color.lightGray;
+    public static Font BFont = new Font("Times New Roman", Font.PLAIN, 14);
     // Vendos stilin e titullit
     static void setLabelTitle(JLabel l) {
         l.setFont(LabelTitleFont);
@@ -46,5 +54,30 @@ public class AppSettimgs {
         tf.setBackground(AppSettimgs.TFBG);
 
         tf.setMinimumSize(new Dimension(150, 25));
+    }
+    
+    // Vendos stilin e butonave
+    // imgbutton = true  -> buton me ikone (next / prev)
+    // imgbutton = false -> buton me tekst (Εισαγωγή / Διαγραφή)
+    static void setJB(JButton b, boolean imgbutton) {
+        b.setFont(AppSettimgs.BFont);
+        b.setForeground(AppSettimgs.BFG);
+        b.setBackground(AppSettimgs.BBG);
+
+        Dimension d;
+        if (imgbutton) {
+            d = new Dimension(45, 28);
+            // ikonat jane 30x35 px -> i zvogelojme ne lartesi 20 px qe te futen ne buton
+            if (b.getIcon() instanceof ImageIcon) {
+                Image img = ((ImageIcon) b.getIcon()).getImage();
+                b.setIcon(new ImageIcon(img.getScaledInstance(-1, 20, Image.SCALE_SMOOTH)));
+            }
+        } else {
+            d = new Dimension(120, 28);
+        }
+        b.setMargin(new Insets(2, 2, 2, 2));
+        // FlowLayout perdor preferredSize, GridBagLayout perdor edhe minimumSize
+        b.setPreferredSize(d);
+        b.setMinimumSize(d);
     }
 }
