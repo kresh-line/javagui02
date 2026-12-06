@@ -18,6 +18,7 @@ public class MainWindow extends JFrame implements ActionListener {
     JMenuBar mainMB;
     JMenu jmFile, jmTools, jmHelp;
     JMenuItem miFileTmimata, miFileErgazomenoi, miFileExit;
+    JMenuItem miHelpM, miHelpinfo;
     tmimataForPanel JPtm;
     ergazomeniForPanel JPerg;
 
@@ -51,27 +52,58 @@ public class MainWindow extends JFrame implements ActionListener {
         jmFile.addSeparator();
         jmFile.add(miFileExit);
 
+        miHelpM = new JMenuItem("ΜΕΝΘ ΗΕΡLΤ");
+        miHelpinfo = new JMenuItem("informayions");
+        jmHelp.add(miHelpM);
+        jmHelp.add(miHelpinfo);
+
         mainMB.add(jmFile);
         mainMB.add(jmTools);
         mainMB.add(jmHelp);
+        setJMenuBar(mainMB);
 
-        this.setJMenuBar(mainMB);
-        miFileSel4.addActionListener(this);
+        JPtm = new tmimataForPanel();
+        JPerg = new ergazomeniForPanel();
+        add(JPtm, BorderLayout.CENTER);
+        JPtm.setVisible(false);
+        JPerg.setVisible(false);
 
-        miHelpM = new JMenuItem("ΜΕΝΘ ΗΕΡΤ");
-        miHelpinfo = new JMenuItem("informayions");
-        jmHelp.add(miH)
-
+        miFileTmimata.addActionListener(this);
+        miFileErgazomenoi.addActionListener(this);
+        miFileExit.addActionListener(this);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == miFileSel4) {
-            int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to close this window?");
+        if (e.getSource() instanceof JMenuItem) {
+            JMenuItem m = (JMenuItem) e.getSource();
 
-            if (answer == JOptionPane.YES_OPTION) {
-                dispose();
-                System.exit(0);
+            if (m == miFileExit) {
+                Object[] options = {"Yes", "Cancel"};
+                int answer = JOptionPane.showOptionDialog(this, "Are you sure you want to close this window?",
+                        "Exit", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+                if (answer == JOptionPane.YES_OPTION) {
+                    dispose();
+                    System.exit(0);
+                }
+            }
+            else
+            if (m == miFileTmimata) {
+                System.out.println("Tmimata");
+                JPtm.setVisible(true);
+                JPerg.setVisible(false);
+                add(JPtm, BorderLayout.CENTER);
+                revalidate();
+                repaint();
+            }
+            else
+            if (m == miFileErgazomenoi) {
+                System.out.println("Ergazomenoi");
+                JPtm.setVisible(false);
+                JPerg.setVisible(true);
+                add(JPerg, BorderLayout.CENTER);
+                revalidate();
+                repaint();
             }
         }
     }
