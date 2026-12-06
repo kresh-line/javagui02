@@ -1,9 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package javaappgui03;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JFrame;
@@ -19,8 +17,10 @@ import javax.swing.JOptionPane;
 public class MainWindow extends JFrame implements ActionListener {
     JMenuBar mainMB;
     JMenu jmFile, jmTools, jmHelp;
-    JMenuItem miFileSel1, miFileSel2, miFileSel3, miFileSel4;
-    JMenuItem miHelpM, miHelpinfo;
+    JMenuItem miFileTmimata, miFileErgazomenoi, miFileExit;
+    tmimataForPanel JPtm;
+    ergazomeniForPanel JPerg;
+
     MainWindow() {
         super();
         createGUI();
@@ -32,6 +32,8 @@ public class MainWindow extends JFrame implements ActionListener {
     }
 
     private void createGUI() {
+        setMinimumSize(new Dimension(400, 400));
+        
         setSize(500, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -40,15 +42,14 @@ public class MainWindow extends JFrame implements ActionListener {
         jmTools = new JMenu("Εργαλεία");
         jmHelp = new JMenu("Βοήθεια");
 
-        miFileSel1 = new JMenuItem("Επιλογή 1");
-        miFileSel2 = new JMenuItem("Επιλογή 2");
-        miFileSel3 = new JMenuItem("Επιλογή 3");
-        miFileSel4 = new JMenuItem("Έξοδος");
+        miFileTmimata = new JMenuItem("Τμήματα");
+        miFileErgazomenoi = new JMenuItem("Εργαζόμενοι");
+        miFileExit = new JMenuItem("Έξοδος");
 
-        jmFile.add(miFileSel1);
-        jmFile.add(miFileSel2);
-        jmFile.add(miFileSel3);
-        jmFile.add(miFileSel4);
+        jmFile.add(miFileTmimata);
+        jmFile.add(miFileErgazomenoi);
+        jmFile.addSeparator();
+        jmFile.add(miFileExit);
 
         mainMB.add(jmFile);
         mainMB.add(jmTools);
@@ -57,19 +58,16 @@ public class MainWindow extends JFrame implements ActionListener {
         this.setJMenuBar(mainMB);
         miFileSel4.addActionListener(this);
 
-        miHelpM = new JMenuItem("ΜΕΝΘ ΗΕΡLΤ");
+        miHelpM = new JMenuItem("ΜΕΝΘ ΗΕΡΤ");
         miHelpinfo = new JMenuItem("informayions");
-        jmHelp.add(miHelpM);
-        jmHelp.add(miHelpinfo);
+        jmHelp.add(miH)
 
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == miFileSel4) {
-            Object[] options = {"Yes", "Cancel"};
-            int answer = JOptionPane.showOptionDialog(this, "Are you sure you want to close this window?",
-                    "Exit", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+            int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to close this window?");
 
             if (answer == JOptionPane.YES_OPTION) {
                 dispose();
