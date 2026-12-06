@@ -57,16 +57,19 @@ public class MainWindow extends JFrame implements ActionListener {
         this.setJMenuBar(mainMB);
         miFileSel4.addActionListener(this);
 
-        miHelpM = new JMenuItem("ΜΕΝΘ ΗΕΡΤ");
+        miHelpM = new JMenuItem("ΜΕΝΘ ΗΕΡLΤ");
         miHelpinfo = new JMenuItem("informayions");
-        jmHelp.add(miH)
+        jmHelp.add(miHelpM);
+        jmHelp.add(miHelpinfo);
 
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == miFileSel4) {
-            int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to close this window?");
+            Object[] options = {"Yes", "Cancel"};
+            int answer = JOptionPane.showOptionDialog(this, "Are you sure you want to close this window?",
+                    "Exit", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
             if (answer == JOptionPane.YES_OPTION) {
                 dispose();
