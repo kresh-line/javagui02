@@ -6,11 +6,17 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import model.DBConnector;
+import model.Ergazomenos;
+//import model.Tmima;
 
 /**
  *
@@ -19,11 +25,19 @@ import javax.swing.JTextField;
 public class ergazomeniForPanel extends JPanel implements ActionListener {
     JLabel lTitle, lcode, lepon, lonoma, letos, ltmima;
     JTextField tfcode, tfepon, tfonoma, tfetos;
-    JButton bNext, bPrev, bAdd, bDel;
+    JButton bNext, bPrev, bAdd, bDel, bUpdate;
     JPanel buttonP;
+    DBConnector dbc;
+    ArrayList<Ergazomenos> ergazomenos;
+    int currentRecord = -1;
 
-    ergazomeniForPanel() {
+    ergazomeniForPanel(DBConnector dbc) {
         super();
+        this.dbc = dbc;
+        ergazomenos = this.dbc.getErgazomenoi();
+        if (ergazomenos != null && ergazomenos.size() > 0) {
+            currentRecord = 0;
+        }
         setLayout(new GridBagLayout());
 
         lTitle = new JLabel("Στοιχεία εργαζομένου");
@@ -34,8 +48,9 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
         lonoma = new JLabel("Όνομα: ");
         letos = new JLabel("Έτος: ");
         ltmima = new JLabel("Τμήμα: ");
-       
+
         tfcode = new JTextField(20);
+        tfcode.setEditable(false);
         tfepon = new JTextField(20);
         tfonoma = new JTextField(20);
         tfetos = new JTextField(20);
@@ -46,6 +61,7 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
         java.net.URL img2 = getClass().getResource("images/prev.png");
         ImageIcon im2 = new ImageIcon(img2);
         bPrev = new JButton(im2);
+        bUpdate = new JButton("Save");
         bAdd = new JButton("Εισαγογη");
         bDel = new JButton("ΔΙΑΓΡΑΦΙ");
         buttonP = new JPanel();
@@ -53,6 +69,7 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
 
         buttonP.add(bPrev);
         buttonP.add(bNext);
+        buttonP.add(bUpdate);
         buttonP.add(bDel);
         buttonP.add(bAdd);
 
@@ -62,6 +79,7 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
 
         bNext.addActionListener(this);
         bPrev.addActionListener(this);
+        bUpdate.addActionListener(this);
         bAdd.addActionListener(this);
         bDel.addActionListener(this);
 
@@ -79,7 +97,7 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.fill = GridBagConstraints.NONE;
-        gbc.anchor= GridBagConstraints.LINE_START;
+        gbc.anchor = GridBagConstraints.LINE_START;
         add(lcode, gbc);
 
         gbc.gridx = 0;
@@ -117,6 +135,7 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
         gbc.gridwidth = 3;
         add(buttonP, gbc);
     }
+
     public void setComponentsAppearance() {
         AppSettimgs.setLabelTitle(lTitle);
         AppSettimgs.setLabel(lcode);
@@ -132,13 +151,47 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
 
         AppSettimgs.setJB(bNext, true);
         AppSettimgs.setJB(bPrev, true);
+        AppSettimgs.setJB(bUpdate, false);
         AppSettimgs.setJB(bAdd, false);
         AppSettimgs.setJB(bDel, false);
+        showCurrentRecord();
+    }
+
+    void showCurrentRecord() {
+        if (currentRecord >= 0) {
+            Ergazomenos erg = ergazomenos.get(currentRecord);
+            tfcode.setText("" + erg.getCode_e());
+            tfepon.setText(erg.getEponimo());
+            tfonoma.setText(erg.getName());
+            tfetos.setText("" + erg.getEtos());
+        } else {
+            tfcode.setText("");
+            tfepon.setText("");
+            tfonoma.setText("");
+            tfetos.setText("");
+        }
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
         System.out.println("πατισε το μπουτον: " + e.getActionCommand());
+        if (e.getSource() == bNext) {
+            if (currentRecord < ergazomenos.size() - 1) {
+                currentRecord++;
+                showCurrentRecord();
+            }
+            else {
+                JOptionPane.showMessageDialog(this, "δεν υπαρκη επομενο εγραφη", "ενημεροση", JOptionPane.INFORMATION_MESSAGE);
+            }
+        }
+        if (e.getSource() == bPrev) {
+            if (currentRecord > 0) {
+                currentRecord--;
+                showCurrentRecord();
+            }
+            else {
+                JOptionPane.showMessageDialog(this, "δεν υπαρκη προιγουμενος εγραφη", "ενημεροση", JOptionPane.INFORMATION_MESSAGE);
+            }
+        }
     }
 }
-

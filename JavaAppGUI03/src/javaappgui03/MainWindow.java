@@ -10,6 +10,8 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 
+import model.DBConnector;
+
 /**
  *
  * @author iektm1-03
@@ -21,6 +23,7 @@ public class MainWindow extends JFrame implements ActionListener {
     JMenuItem miHelpM, miHelpinfo;
     tmimataForPanel JPtm;
     ergazomeniForPanel JPerg;
+    DBConnector dbc;
 
     MainWindow() {
         super();
@@ -34,10 +37,11 @@ public class MainWindow extends JFrame implements ActionListener {
 
     private void createGUI() {
         setMinimumSize(new Dimension(400, 400));
-        
+
         setSize(500, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
+        dbc = new DBConnector("127.0.0.1", "root", "", "company");
+        dbc.connect();
         mainMB = new JMenuBar();
         jmFile = new JMenu("Αρχείο");
         jmTools = new JMenu("Εργαλεία");
@@ -62,8 +66,8 @@ public class MainWindow extends JFrame implements ActionListener {
         mainMB.add(jmHelp);
         setJMenuBar(mainMB);
 
-        JPtm = new tmimataForPanel();
-        JPerg = new ergazomeniForPanel();
+        JPtm = new tmimataForPanel(dbc);
+        JPerg = new ergazomeniForPanel(dbc);
         add(JPtm, BorderLayout.CENTER);
         JPtm.setVisible(false);
         JPerg.setVisible(false);
@@ -79,25 +83,21 @@ public class MainWindow extends JFrame implements ActionListener {
             JMenuItem m = (JMenuItem) e.getSource();
 
             if (m == miFileExit) {
-                Object[] options = {"Yes", "Cancel"};
+                Object[] options = { "Yes", "Cancel" };
                 int answer = JOptionPane.showOptionDialog(this, "Are you sure you want to close this window?",
                         "Exit", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
                 if (answer == JOptionPane.YES_OPTION) {
                     dispose();
                     System.exit(0);
                 }
-            }
-            else
-            if (m == miFileTmimata) {
+            } else if (m == miFileTmimata) {
                 System.out.println("Tmimata");
                 JPtm.setVisible(true);
                 JPerg.setVisible(false);
                 add(JPtm, BorderLayout.CENTER);
                 revalidate();
                 repaint();
-            }
-            else
-            if (m == miFileErgazomenoi) {
+            } else if (m == miFileErgazomenoi) {
                 System.out.println("Ergazomenoi");
                 JPtm.setVisible(false);
                 JPerg.setVisible(true);

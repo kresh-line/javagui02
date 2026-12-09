@@ -36,6 +36,7 @@ public class AppSettimgs {
     static void setLabelTitle(JLabel l) {
         l.setFont(LabelTitleFont);
         l.setForeground(LabelTitleFG);
+        l.setHorizontalAlignment(JLabel.CENTER);
         l.setBackground(LabelTitleBG);
         l.setOpaque(true);
     }
@@ -73,7 +74,7 @@ public class AppSettimgs {
                 b.setIcon(new ImageIcon(img.getScaledInstance(-1, 20, Image.SCALE_SMOOTH)));
             }
         } else {
-            d = new Dimension(120, 28);
+            d = new Dimension(100, 28);
         }
         b.setMargin(new Insets(2, 2, 2, 2));
         // FlowLayout perdor preferredSize, GridBagLayout perdor edhe minimumSize

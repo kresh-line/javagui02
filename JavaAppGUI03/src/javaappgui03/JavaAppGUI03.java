@@ -17,6 +17,7 @@ public class JavaAppGUI03 {
         // Swing duhet te krijohet ne Event Dispatch Thread
         javax.swing.SwingUtilities.invokeLater(() -> {
             MainWindow m = new MainWindow("h efarmoghmu");
+            m.setLocationRelativeTo(null);
             m.setVisible(true);
         });
     }
