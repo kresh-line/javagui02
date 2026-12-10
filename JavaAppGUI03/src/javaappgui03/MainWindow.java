@@ -92,6 +92,8 @@ public class MainWindow extends JFrame implements ActionListener {
                 }
             } else if (m == miFileTmimata) {
                 System.out.println("Tmimata");
+                JPtm.getData();
+                JPtm.showCurrentRecord();
                 JPtm.setVisible(true);
                 JPerg.setVisible(false);
                 add(JPtm, BorderLayout.CENTER);
@@ -99,6 +101,8 @@ public class MainWindow extends JFrame implements ActionListener {
                 repaint();
             } else if (m == miFileErgazomenoi) {
                 System.out.println("Ergazomenoi");
+                JPerg.getData();
+                JPerg.showCurrentRecord();
                 JPtm.setVisible(false);
                 JPerg.setVisible(true);
                 add(JPerg, BorderLayout.CENTER);

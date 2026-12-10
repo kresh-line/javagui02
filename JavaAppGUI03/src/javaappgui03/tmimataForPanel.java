@@ -34,10 +34,6 @@ public class tmimataForPanel extends JPanel implements ActionListener {
     tmimataForPanel(DBConnector dbc) {
         super();
         this.dbc = dbc;
-        tmimata = this.dbc.getTmimata();
-        if (tmimata != null && tmimata.size() > 0) {
-            currentRecord = 0;
-        }
         setLayout(new GridBagLayout());
 
         lTitle = new JLabel("Στοιχεία τμήματος");
@@ -134,6 +130,13 @@ public class tmimataForPanel extends JPanel implements ActionListener {
         showCurrentRecord();
     }
 
+    void getData() {
+        tmimata = this.dbc.getTmimata();
+        if (tmimata != null && tmimata.size() > 0) {
+            currentRecord = 0;
+        }
+    }
+
     void showCurrentRecord() {
         if (currentRecord >= 0) {
             Tmima m = tmimata.get(currentRecord);
@@ -153,8 +156,7 @@ public class tmimataForPanel extends JPanel implements ActionListener {
             if (currentRecord < tmimata.size() - 1) {
                 currentRecord++;
                 showCurrentRecord();
-            }
-            else {
+            } else {
                 JOptionPane.showMessageDialog(this, "δεν υπαρκη επομενο εγραφη", "ενημεροση", JOptionPane.INFORMATION_MESSAGE);
             }
         }
@@ -162,8 +164,9 @@ public class tmimataForPanel extends JPanel implements ActionListener {
             if (currentRecord > 0) {
                 currentRecord--;
                 showCurrentRecord();
+            } else {
+                JOptionPane.showMessageDialog(this, "δεν υπαρκη προιγουμενος εγραφη", "ενημεροση", JOptionPane.INFORMATION_MESSAGE);
             }
-            else {JOptionPane.showMessageDialog(this, "δεν υπαρκη προιγουμενος εγραφη", "ενημεροση", JOptionPane.INFORMATION_MESSAGE);}
         }
     }
 

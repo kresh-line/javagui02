@@ -7,15 +7,18 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import javax.swing.DefaultComboBoxModel;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import model.DBConnector;
 import model.Ergazomenos;
+import model.Tmima;
 //import model.Tmima;
 
 /**
@@ -23,21 +26,21 @@ import model.Ergazomenos;
  * @author iektm1-03
  */
 public class ergazomeniForPanel extends JPanel implements ActionListener {
+
     JLabel lTitle, lcode, lepon, lonoma, letos, ltmima;
     JTextField tfcode, tfepon, tfonoma, tfetos;
     JButton bNext, bPrev, bAdd, bDel, bUpdate;
     JPanel buttonP;
+    JComboBox jcTmima;
     DBConnector dbc;
     ArrayList<Ergazomenos> ergazomenos;
+    ArrayList<Tmima> tmimata;
     int currentRecord = -1;
 
     ergazomeniForPanel(DBConnector dbc) {
         super();
         this.dbc = dbc;
-        ergazomenos = this.dbc.getErgazomenoi();
-        if (ergazomenos != null && ergazomenos.size() > 0) {
-            currentRecord = 0;
-        }
+
         setLayout(new GridBagLayout());
 
         lTitle = new JLabel("Στοιχεία εργαζομένου");
@@ -54,6 +57,7 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
         tfepon = new JTextField(20);
         tfonoma = new JTextField(20);
         tfetos = new JTextField(20);
+        jcTmima = new JComboBox();
 
         java.net.URL img1 = getClass().getResource("images/next.png");
         ImageIcon im1 = new ImageIcon(img1);
@@ -130,6 +134,10 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
         gbc.gridy = 4;
         add(tfetos, gbc);
 
+        gbc.gridx = 1;
+        gbc.gridy = 5;
+        add(jcTmima, gbc);
+
         gbc.gridx = 0;
         gbc.gridy = 6;
         gbc.gridwidth = 3;
@@ -157,18 +165,54 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
         showCurrentRecord();
     }
 
+    void getData() {
+        ergazomenos = this.dbc.getErgazomenoi();
+        currentRecord = -1;
+        if (ergazomenos != null && ergazomenos.size() > 0) {
+            currentRecord = 0;
+        }
+        tmimata = this.dbc.getTmimata();
+        createTmimata();
+    }
+
+    void createTmimata() {
+        DefaultComboBoxModel dlm = new DefaultComboBoxModel();
+        if (tmimata != null) {
+            for (int i = 0; i < tmimata.size(); ++i) {
+                Tmima t = tmimata.get(i);
+                dlm.addElement(t.getName());
+            }
+        }
+        jcTmima.setModel(dlm);
+    }
+
     void showCurrentRecord() {
-        if (currentRecord >= 0) {
+        if (currentRecord >= 0 && ergazomenos != null
+                && currentRecord < ergazomenos.size()) {
             Ergazomenos erg = ergazomenos.get(currentRecord);
             tfcode.setText("" + erg.getCode_e());
             tfepon.setText(erg.getEponimo());
             tfonoma.setText(erg.getName());
             tfetos.setText("" + erg.getEtos());
+
+            long tmimaCode = erg.getCode();
+            String tmimaName = null;
+            if (tmimata != null) {
+                for (int i = 0; i < tmimata.size(); ++i) {
+                    Tmima tmima = tmimata.get(i);
+                    if (tmimaCode == tmima.getCode()) {
+                        tmimaName = tmima.getName();
+                        break;
+                    }
+                }
+            }
+            jcTmima.setSelectedItem(tmimaName);
         } else {
             tfcode.setText("");
             tfepon.setText("");
             tfonoma.setText("");
             tfetos.setText("");
+            jcTmima.setSelectedIndex(-1);
         }
     }
 
@@ -176,22 +220,63 @@ public class ergazomeniForPanel extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         System.out.println("πατισε το μπουτον: " + e.getActionCommand());
         if (e.getSource() == bNext) {
-            if (currentRecord < ergazomenos.size() - 1) {
+            if (ergazomenos != null && currentRecord >= 0
+                    && currentRecord < ergazomenos.size() - 1) {
                 currentRecord++;
                 showCurrentRecord();
-            }
-            else {
-                JOptionPane.showMessageDialog(this, "δεν υπαρκη επομενο εγραφη", "ενημεροση", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "δεν υπαρκη επομενο εγραφη", "ενημεροση",
+                        JOptionPane.INFORMATION_MESSAGE);
             }
         }
         if (e.getSource() == bPrev) {
             if (currentRecord > 0) {
                 currentRecord--;
                 showCurrentRecord();
+            } else {
+                JOptionPane.showMessageDialog(this, "δεν υπαρκη προιγουμενος εγραφη", "ενημεροση",
+                        JOptionPane.INFORMATION_MESSAGE);
             }
-            else {
-                JOptionPane.showMessageDialog(this, "δεν υπαρκη προιγουμενος εγραφη", "ενημεροση", JOptionPane.INFORMATION_MESSAGE);
-            }
+        }
+        if (e.getSource() == bUpdate) {
+            updateCurrentRecord();
+        }
+    }
+
+    void updateCurrentRecord() {
+        if (ergazomenos == null || currentRecord < 0) {
+            return;
+        }
+
+        // lexojme vitin nga fusha e tekstit
+        int etos;
+        try {
+            etos = Integer.parseInt(tfetos.getText().trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Το έτος πρέπει να είναι αριθμός", "Λάθος",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // gjejme kodin e tmimas qe eshte zgjedhur ne combo box
+        int idx = jcTmima.getSelectedIndex();
+        if (idx < 0 || tmimata == null) {
+            JOptionPane.showMessageDialog(this, "Επιλέξτε τμήμα", "Λάθος",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        long tmCode = tmimata.get(idx).getCode();
+
+        long code = ergazomenos.get(currentRecord).getCode_e();
+        Ergazomenos erg = new Ergazomenos(code, tfepon.getText(), tfonoma.getText(), etos, tmCode);
+
+        if (dbc.updateErgazomeno(erg)) {
+            ergazomenos.set(currentRecord, erg);
+            JOptionPane.showMessageDialog(this, "Η εγγραφή ενημερώθηκε", "ενημεροση",
+                    JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this, "Η ενημέρωση απέτυχε", "Λάθος",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }
